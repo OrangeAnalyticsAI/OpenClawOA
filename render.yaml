@@ -2,11 +2,15 @@ services:
   - type: web
     name: OA-claw-secure
     runtime: docker
-    plan: standard          # CRITICAL: Gives you the 8GB RAM NemoClaw needs
+    plan: standard
     healthCheckPath: /health
     envVars:
+      - key: PORT
+        value: "10000"
       - key: OPENCLAW_GATEWAY_PORT
-        value: "10000"      # Matches Render's default port
+        value: "10000"
+      - key: OPENCLAW_GATEWAY_BIND
+        value: "lan"
       - key: OPENCLAW_STATE_DIR
         value: /data/.openclaw
       - key: OPENCLAW_WORKSPACE_DIR
@@ -16,4 +20,4 @@ services:
     disk:
       name: openclaw-data
       mountPath: /data
-      sizeGB: 10            # Enough space for your business training files
+      sizeGB: 10
