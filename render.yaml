@@ -2,7 +2,7 @@ services:
   - type: web
     name: business-claw-secure
     runtime: docker
-    plan: pro_plus          # CRITICAL: Gives you the 8GB RAM NemoClaw needs
+    plan: pro          # CRITICAL: Gives you the 8GB RAM NemoClaw needs
     healthCheckPath: /health
     envVars:
       - key: OPENCLAW_GATEWAY_PORT
